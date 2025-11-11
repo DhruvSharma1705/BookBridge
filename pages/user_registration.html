@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join BookBridge - User Registration</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Join the BookBridge community as a donor, recipient, or researcher. Create your account and start sharing knowledge today.">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fbookbridge3298back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-surface shadow-soft sticky top-0 z-50">
+        <div class="container-max">
+            <div class="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-primary mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span class="font-headline font-bold text-xl text-primary">BookBridge</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="book_catalog_search.html" class="text-text-secondary hover:text-primary transition-colors">Browse Books</a>
+                    <a href="research_repository.html" class="text-text-secondary hover:text-primary transition-colors">Research Hub</a>
+                    <a href="profile_verification.html" class="text-text-secondary hover:text-primary transition-colors">Community</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="user_registration.html" class="btn-outline text-sm px-4 py-2 border-b-2 border-primary text-primary">Join Community</a>
+                    <a href="role_based_dashboard.html" class="btn-primary text-sm px-4 py-2">Sign In</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary" onclick="toggleMobileMenu()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+                <div class="px-4 py-4 space-y-4">
+                    <a href="homepage.html" class="block text-text-secondary">Home</a>
+                    <a href="book_catalog_search.html" class="block text-text-secondary">Browse Books</a>
+                    <a href="research_repository.html" class="block text-text-secondary">Research Hub</a>
+                    <a href="profile_verification.html" class="block text-text-secondary">Community</a>
+                    <div class="pt-4 border-t border-border space-y-2">
+                        <a href="user_registration.html" class="block btn-outline text-center">Join Community</a>
+                        <a href="role_based_dashboard.html" class="block btn-primary text-center">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-50 via-surface to-accent-50 py-12">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5"></div>
+        <div class="relative container-max px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h1 class="font-headline text-4xl lg:text-5xl font-bold text-text-primary mb-4">
+                    Join the <span class="text-gradient">BookBridge</span> Community
+                </h1>
+                <p class="font-body text-lg text-text-secondary max-w-2xl mx-auto">
+                    Connect with thousands of learners, educators, and researchers. Choose your role and start making an impact today.
+                </p>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="grid sm:grid-cols-3 gap-6 mb-12">
+                <div class="text-center">
+                    <div class="impact-counter mb-1">12,847</div>
+                    <div class="text-sm text-text-secondary">Active Members</div>
+                </div>
+                <div class="text-center">
+                    <div class="impact-counter mb-1">8,392</div>
+                    <div class="text-sm text-text-secondary">Books Shared</div>
+                </div>
+                <div class="text-center">
+                    <div class="impact-counter mb-1">156</div>
+                    <div class="text-sm text-text-secondary">Universities</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="section-padding bg-surface">
+        <div class="container-max">
+            <div class="max-w-4xl mx-auto">
+                <!-- Progress Indicator -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-center space-x-4 mb-4">
+                        <div class="flex items-center">
+                            <div id="step1-indicator" class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-semibold">1</div>
+                            <span class="ml-2 text-sm font-medium text-primary">Role Selection</span>
+                        </div>
+                        <div class="w-12 h-0.5 bg-border"></div>
+                        <div class="flex items-center">
+                            <div id="step2-indicator" class="w-8 h-8 bg-border text-text-secondary rounded-full flex items-center justify-center text-sm font-semibold">2</div>
+                            <span class="ml-2 text-sm font-medium text-text-secondary">Account Details</span>
+                        </div>
+                        <div class="w-12 h-0.5 bg-border"></div>
+                        <div class="flex items-center">
+                            <div id="step3-indicator" class="w-8 h-8 bg-border text-text-secondary rounded-full flex items-center justify-center text-sm font-semibold">3</div>
+                            <span class="ml-2 text-sm font-medium text-text-secondary">Profile Setup</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-border-light rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 33.33%"></div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <div class="card">
+                    <!-- Step 1: Role Selection -->
+                    <div id="step1" class="registration-step">
+                        <div class="text-center mb-8">
+                            <h2 class="font-headline text-2xl font-bold text-text-primary mb-4">Choose Your Role</h2>
+                            <p class="font-body text-text-secondary">Select the role that best describes how you'd like to participate in our community.</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6 mb-8">
+                            <!-- Donor Role -->
+                            <div class="role-card group cursor-pointer border-2 border-border hover:border-secondary rounded-lg p-6 transition-all duration-300" onclick="selectRole('donor')">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary-200 transition-colors">
+                                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="font-headline font-semibold text-lg text-text-primary mb-2">Book Donor</h3>
+                                    <p class="text-sm text-text-secondary mb-4">Share your books with students who need them most. Make education accessible.</p>
+                                    <ul class="text-xs text-text-secondary space-y-1">
+                                        <li>• Donate unused textbooks</li>
+                                        <li>• Connect with grateful students</li>
+                                        <li>• Track your impact</li>
+                                        <li>• Build community connections</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Recipient Role -->
+                            <div class="role-card group cursor-pointer border-2 border-border hover:border-primary rounded-lg p-6 transition-all duration-300" onclick="selectRole('recipient')">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary-200 transition-colors">
+                                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="font-headline font-semibold text-lg text-text-primary mb-2">Book Recipient</h3>
+                                    <p class="text-sm text-text-secondary mb-4">Access educational resources for your academic journey at no cost.</p>
+                                    <ul class="text-xs text-text-secondary space-y-1">
+                                        <li>• Request needed textbooks</li>
+                                        <li>• Browse available resources</li>
+                                        <li>• Connect with donors</li>
+                                        <li>• Focus on learning</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Researcher Role -->
+                            <div class="role-card group cursor-pointer border-2 border-border hover:border-accent rounded-lg p-6 transition-all duration-300" onclick="selectRole('researcher')">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent-200 transition-colors">
+                                        <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="font-headline font-semibold text-lg text-text-primary mb-2">Researcher</h3>
+                                    <p class="text-sm text-text-secondary mb-4">Share research and collaborate with the academic community.</p>
+                                    <ul class="text-xs text-text-secondary space-y-1">
+                                        <li>• Upload research papers</li>
+                                        <li>• Collaborate with peers</li>
+                                        <li>• Access academic resources</li>
+                                        <li>• Build citations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button id="continueStep1" class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled onclick="nextStep(2)">
+                                Continue to Account Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Account Details -->
+                    <div id="step2" class="registration-step hidden">
+                        <div class="text-center mb-8">
+                            <h2 class="font-headline text-2xl font-bold text-text-primary mb-4">Create Your Account</h2>
+                            <p class="font-body text-text-secondary">Enter your basic information to get started.</p>
+                        </div>
+
+                        <form id="accountForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="form-label" for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" class="input-field" placeholder="Enter your first name" required>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" class="input-field" placeholder="Enter your last name" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label" for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email address" required>
+                                <p class="text-xs text-text-secondary mt-1">We'll send a verification email to this address</p>
+                            </div>
+
+                            <div>
+                                <label class="form-label" for="password">Password *</label>
+                                <input type="password" id="password" name="password" class="input-field" placeholder="Create a strong password" required>
+                                <div class="mt-2 space-y-1">
+                                    <div class="flex items-center text-xs">
+                                        <div id="length-check" class="w-4 h-4 rounded-full border-2 border-border mr-2"></div>
+                                        <span class="text-text-secondary">At least 8 characters</span>
+                                    </div>
+                                    <div class="flex items-center text-xs">
+                                        <div id="uppercase-check" class="w-4 h-4 rounded-full border-2 border-border mr-2"></div>
+                                        <span class="text-text-secondary">One uppercase letter</span>
+                                    </div>
+                                    <div class="flex items-center text-xs">
+                                        <div id="number-check" class="w-4 h-4 rounded-full border-2 border-border mr-2"></div>
+                                        <span class="text-text-secondary">One number</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label" for="confirmPassword">Confirm Password *</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" class="input-field" placeholder="Confirm your password" required>
+                            </div>
+
+                            <div class="flex items-start">
+                                <input type="checkbox" id="terms" name="terms" class="mt-1 mr-3" required>
+                                <label for="terms" class="text-sm text-text-secondary">
+                                    I agree to the <a href="javascript:void(0)" class="text-primary hover:underline">Terms of Service</a> and 
+                                    <a href="javascript:void(0)" class="text-primary hover:underline">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <div class="flex items-start">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="mt-1 mr-3">
+                                <label for="newsletter" class="text-sm text-text-secondary">
+                                    Send me updates about new books, research, and community highlights
+                                </label>
+                            </div>
+                        </form>
+
+                        <div class="flex justify-between mt-8">
+                            <button class="btn-outline" onclick="previousStep(1)">Back</button>
+                            <button id="continueStep2" class="btn-primary" onclick="nextStep(3)">Continue to Profile</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Profile Setup -->
+                    <div id="step3" class="registration-step hidden">
+                        <div class="text-center mb-8">
+                            <h2 class="font-headline text-2xl font-bold text-text-primary mb-4">Complete Your Profile</h2>
+                            <p class="font-body text-text-secondary">Help us personalize your experience and build trust in the community.</p>
+                        </div>
+
+                        <form id="profileForm" class="space-y-6">
+                            <!-- Role-specific fields will be populated here -->
+                            <div id="roleSpecificFields"></div>
+
+                            <div>
+                                <label class="form-label" for="institution">Institution/Organization</label>
+                                <input type="text" id="institution" name="institution" class="input-field" placeholder="e.g., University of California, Berkeley">
+                            </div>
+
+                            <div>
+                                <label class="form-label" for="bio">Bio</label>
+                                <textarea id="bio" name="bio" rows="4" class="input-field" placeholder="Tell us a bit about yourself and your academic interests..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="form-label" for="location">Location</label>
+                                <input type="text" id="location" name="location" class="input-field" placeholder="City, State/Country">
+                            </div>
+
+                            <div>
+                                <label class="form-label" for="profilePhoto">Profile Photo</label>
+                                <div class="border-2 border-dashed border-border rounded-lg p-6 text-center">
+                                    <svg class="w-12 h-12 text-text-secondary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                    </svg>
+                                    <p class="text-sm text-text-secondary mb-2">Upload a profile photo</p>
+                                    <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" class="hidden">
+                                    <button type="button" class="btn-outline text-sm" onclick="document.getElementById('profilePhoto').click()">Choose File</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-primary-50 border border-primary-200 rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <svg class="w-5 h-5 text-primary mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-headline font-semibold text-primary mb-1">Verification Benefits</h4>
+                                        <p class="text-sm text-primary-700">Complete your profile to unlock verification badges, increase trust, and access premium features.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="flex justify-between mt-8">
+                            <button class="btn-outline" onclick="previousStep(2)">Back</button>
+                            <button id="completeRegistration" class="btn-primary" onclick="completeRegistration()">Create Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Registrations -->
+    <section class="section-padding bg-gradient-to-r from-primary-50 to-accent-50">
+        <div class="container-max">
+            <div class="text-center mb-12">
+                <h2 class="font-headline text-3xl font-bold text-text-primary mb-4">Join Our Growing Community</h2>
+                <p class="font-body text-text-secondary max-w-2xl mx-auto">
+                    See who recently joined BookBridge and the impact they're already making.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Recent Donors -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-secondary-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-text-primary">New Donors</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1617565980755-d57f254b0ba7" 
+                                 alt="Profile photo of Dr. Sarah Chen, new book donor"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div>
+                                <p class="text-sm font-medium text-text-primary">Dr. Sarah Chen</p>
+                                <p class="text-xs text-text-secondary">Stanford University • Joined today</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_120b829b0-1762274578306.png" 
+                                 alt="Profile photo of Michael Rodriguez, new book donor"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div>
+                                <p class="text-sm font-medium text-text-primary">Michael Rodriguez</p>
+                                <p class="text-xs text-text-secondary">MIT Graduate • Joined yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Recipients -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-text-primary">New Recipients</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1697725329671-75a5ede3e0f1" 
+                                 alt="Profile photo of Emma Thompson, new book recipient"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div>
+                                <p class="text-sm font-medium text-text-primary">Emma Thompson</p>
+                                <p class="text-xs text-text-secondary">UC Berkeley Student • Joined today</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1632242219540-8e2e9a833988" 
+                                 alt="Profile photo of Jessica Martinez, new book recipient"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181697/pexels-photo-1181697.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div>
+                                <p class="text-sm font-medium text-text-primary">Jessica Martinez</p>
+                                <p class="text-xs text-text-secondary">Community College • Joined yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Researchers -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-text-primary">New Researchers</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1729162128021-f37dca3ff30d" 
+                                 alt="Profile photo of Dr. James Wilson, new researcher"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181700/pexels-photo-1181700.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div>
+                                <p class="text-sm font-medium text-text-primary">Dr. James Wilson</p>
+                                <p class="text-xs text-text-secondary">Harvard Research Fellow • Joined today</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1663664993825-7ab8703b0c5a" 
+                                 alt="Profile photo of Dr. Lisa Park, new researcher"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181708/pexels-photo-1181708.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div>
+                                <p class="text-sm font-medium text-text-primary">Dr. Lisa Park</p>
+                                <p class="text-xs text-text-secondary">Yale University • Joined yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white section-padding">
+        <div class="container-max">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary mr-3" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="font-headline font-bold text-xl">BookBridge</span>
+                    </div>
+                    <p class="font-body text-gray-300 mb-4 max-w-md">
+                        Connecting knowledge, building futures. Every book finds its perfect reader in our community-driven educational ecosystem.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-headline font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 font-body">
+                        <li><a href="book_catalog_search.html" class="text-gray-300 hover:text-white transition-colors">Browse Books</a></li>
+                        <li><a href="research_repository.html" class="text-gray-300 hover:text-white transition-colors">Research Hub</a></li>
+                        <li><a href="profile_verification.html" class="text-gray-300 hover:text-white transition-colors">Community</a></li>
+                        <li><a href="homepage.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="font-headline font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 font-body">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="font-body text-gray-300">
+                    © 2025 BookBridge. All Rights Reserved. Building bridges to education, one book at a time.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let selectedRole = '';
+        let currentStep = 1;
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function selectRole(role) {
+            selectedRole = role;
+            
+            // Remove previous selections
+            document.querySelectorAll('.role-card').forEach(card => {
+                card.classList.remove('border-primary', 'border-secondary', 'border-accent', 'bg-primary-50', 'bg-secondary-50', 'bg-accent-50');
+                card.classList.add('border-border');
+            });
+
+            // Highlight selected role
+            const selectedCard = event.currentTarget;
+            selectedCard.classList.remove('border-border');
+            
+            if (role === 'donor') {
+                selectedCard.classList.add('border-secondary', 'bg-secondary-50');
+            } else if (role === 'recipient') {
+                selectedCard.classList.add('border-primary', 'bg-primary-50');
+            } else if (role === 'researcher') {
+                selectedCard.classList.add('border-accent', 'bg-accent-50');
+            }
+
+            // Enable continue button
+            document.getElementById('continueStep1').disabled = false;
+        }
+
+        function nextStep(step) {
+            if (step === 2 && !selectedRole) {
+                alert('Please select a role to continue.');
+                return;
+            }
+
+            if (step === 3) {
+                if (!validateAccountForm()) {
+                    return;
+                }
+                populateRoleSpecificFields();
+            }
+
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            
+            // Show next step
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            
+            // Update progress
+            updateProgress(step);
+            currentStep = step;
+        }
+
+        function previousStep(step) {
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            
+            // Show previous step
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            
+            // Update progress
+            updateProgress(step);
+            currentStep = step;
+        }
+
+        function updateProgress(step) {
+            const progressBar = document.getElementById('progress-bar');
+            const indicators = ['step1-indicator', 'step2-indicator', 'step3-indicator'];
+            
+            // Update progress bar
+            progressBar.style.width = `${(step / 3) * 100}%`;
+            
+            // Update step indicators
+            indicators.forEach((id, index) => {
+                const indicator = document.getElementById(id);
+                const stepNumber = index + 1;
+                
+                if (stepNumber <= step) {
+                    indicator.classList.remove('bg-border', 'text-text-secondary');
+                    indicator.classList.add('bg-primary', 'text-white');
+                    indicator.nextElementSibling.classList.remove('text-text-secondary');
+                    indicator.nextElementSibling.classList.add('text-primary');
+                } else {
+                    indicator.classList.remove('bg-primary', 'text-white');
+                    indicator.classList.add('bg-border', 'text-text-secondary');
+                    indicator.nextElementSibling.classList.remove('text-primary');
+                    indicator.nextElementSibling.classList.add('text-text-secondary');
+                }
+            });
+        }
+
+        function validateAccountForm() {
+            const form = document.getElementById('accountForm');
+            const formData = new FormData(form);
+            
+            // Basic validation
+            const requiredFields = ['firstName', 'lastName', 'email', 'password', 'confirmPassword'];
+            for (let field of requiredFields) {
+                if (!formData.get(field)) {
+                    alert(`Please fill in the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()}.`);
+                    return false;
+                }
+            }
+
+            // Password validation
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return false;
+            }
+
+            if (!document.getElementById('terms').checked) {
+                alert('Please accept the Terms of Service and Privacy Policy.');
+                return false;
+            }
+
+            return true;
+        }
+
+        function populateRoleSpecificFields() {
+            const container = document.getElementById('roleSpecificFields');
+            let fields = '';
+
+            if (selectedRole === 'donor') {
+                fields = `
+                    <div>
+                        <label class="form-label" for="profession">Profession</label>
+                        <input type="text" id="profession" name="profession" class="input-field" placeholder="e.g., Professor, Graduate Student, Professional">
+                    </div>
+                    <div>
+                        <label class="form-label" for="subjects">Subject Areas</label>
+                        <input type="text" id="subjects" name="subjects" class="input-field" placeholder="e.g., Mathematics, Computer Science, Biology">
+                        <p class="text-xs text-text-secondary mt-1">Separate multiple subjects with commas</p>
+                    </div>
+                    <div>
+                        <label class="form-label" for="donationPreference">Donation Preference</label>
+                        <select id="donationPreference" name="donationPreference" class="input-field">
+                            <option value="">Select preference</option>
+                            <option value="local">Local students only</option>
+                            <option value="national">National shipping</option>
+                            <option value="international">International shipping</option>
+                        </select>
+                    </div>
+                `;
+            } else if (selectedRole === 'recipient') {
+                fields = `
+                    <div>
+                        <label class="form-label" for="studentLevel">Academic Level</label>
+                        <select id="studentLevel" name="studentLevel" class="input-field">
+                            <option value="">Select level</option>
+                            <option value="undergraduate">Undergraduate</option>
+                            <option value="graduate">Graduate</option>
+                            <option value="phd">PhD</option>
+                            <option value="postdoc">Postdoc</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" for="major">Field of Study</label>
+                        <input type="text" id="major" name="major" class="input-field" placeholder="e.g., Computer Science, Biology, Literature">
+                    </div>
+                    <div>
+                        <label class="form-label" for="financialNeed">Financial Need Statement</label>
+                        <textarea id="financialNeed" name="financialNeed" rows="3" class="input-field" placeholder="Briefly describe your financial situation and how free textbooks would help..."></textarea>
+                    </div>
+                `;
+            } else if (selectedRole === 'researcher') {
+                fields = `
+                    <div>
+                        <label class="form-label" for="researchArea">Research Area</label>
+                        <input type="text" id="researchArea" name="researchArea" class="input-field" placeholder="e.g., Machine Learning, Climate Science, Educational Psychology">
+                    </div>
+                    <div>
+                        <label class="form-label" for="academicTitle">Academic Title</label>
+                        <select id="academicTitle" name="academicTitle" class="input-field">
+                            <option value="">Select title</option>
+                            <option value="graduate-student">Graduate Student</option>
+                            <option value="phd-candidate">PhD Candidate</option>
+                            <option value="postdoc">Postdoctoral Researcher</option>
+                            <option value="assistant-professor">Assistant Professor</option>
+                            <option value="associate-professor">Associate Professor</option>
+                            <option value="professor">Professor</option>
+                            <option value="researcher">Independent Researcher</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" for="orcid">ORCID ID (Optional)</label>
+                        <input type="text" id="orcid" name="orcid" class="input-field" placeholder="0000-0000-0000-0000">
+                        <p class="text-xs text-text-secondary mt-1">Your ORCID helps verify your research credentials</p>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = fields;
+        }
+
+        function completeRegistration() {
+            // Simulate registration process
+            const completeBtn = document.getElementById('completeRegistration');
+            completeBtn.disabled = true;
+            completeBtn.textContent = 'Creating Account...';
+
+            setTimeout(() => {
+                alert('Registration successful! Please check your email for verification instructions.');
+                // Redirect to dashboard
+                window.location.href = 'role_based_dashboard.html';
+            }, 2000);
+        }
+
+        // Password strength validation
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            
+            // Length check
+            const lengthCheck = document.getElementById('length-check');
+            if (password.length >= 8) {
+                lengthCheck.classList.remove('border-border');
+                lengthCheck.classList.add('bg-accent', 'border-accent');
+                lengthCheck.innerHTML = '<svg class="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
+            } else {
+                lengthCheck.classList.remove('bg-accent', 'border-accent');
+                lengthCheck.classList.add('border-border');
+                lengthCheck.innerHTML = '';
+            }
+
+            // Uppercase check
+            const uppercaseCheck = document.getElementById('uppercase-check');
+            if (/[A-Z]/.test(password)) {
+                uppercaseCheck.classList.remove('border-border');
+                uppercaseCheck.classList.add('bg-accent', 'border-accent');
+                uppercaseCheck.innerHTML = '<svg class="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
+            } else {
+                uppercaseCheck.classList.remove('bg-accent', 'border-accent');
+                uppercaseCheck.classList.add('border-border');
+                uppercaseCheck.innerHTML = '';
+            }
+
+            // Number check
+            const numberCheck = document.getElementById('number-check');
+            if (/\d/.test(password)) {
+                numberCheck.classList.remove('border-border');
+                numberCheck.classList.add('bg-accent', 'border-accent');
+                numberCheck.innerHTML = '<svg class="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
+            } else {
+                numberCheck.classList.remove('bg-accent', 'border-accent');
+                numberCheck.classList.add('border-border');
+                numberCheck.innerHTML = '';
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for role parameter in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const roleParam = urlParams.get('role');
+            
+            if (roleParam && ['donor', 'recipient', 'researcher'].includes(roleParam)) {
+                // Auto-select role if provided in URL
+                setTimeout(() => {
+                    const roleCard = document.querySelector(`[onclick="selectRole('${roleParam}')"]`);
+                    if (roleCard) {
+                        roleCard.click();
+                    }
+                }, 100);
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalog & Search - BookBridge</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Browse our comprehensive book catalog with advanced search and filtering. Find textbooks, research materials, and academic resources shared by our community.">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fbookbridge3298back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-surface shadow-soft sticky top-0 z-50">
+        <div class="container-max">
+            <div class="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-primary mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span class="font-headline font-bold text-xl text-primary">BookBridge</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="book_catalog_search.html" class="text-primary font-medium border-b-2 border-primary pb-1">Browse Books</a>
+                    <a href="research_repository.html" class="text-text-secondary hover:text-primary transition-colors">Research Hub</a>
+                    <a href="profile_verification.html" class="text-text-secondary hover:text-primary transition-colors">Community</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="user_registration.html" class="btn-outline text-sm px-4 py-2">Join Community</a>
+                    <a href="role_based_dashboard.html" class="btn-primary text-sm px-4 py-2">Sign In</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary" onclick="toggleMobileMenu()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+                <div class="px-4 py-4 space-y-4">
+                    <a href="homepage.html" class="block text-text-secondary">Home</a>
+                    <a href="book_catalog_search.html" class="block text-primary font-medium">Browse Books</a>
+                    <a href="research_repository.html" class="block text-text-secondary">Research Hub</a>
+                    <a href="profile_verification.html" class="block text-text-secondary">Community</a>
+                    <div class="pt-4 border-t border-border space-y-2">
+                        <a href="user_registration.html" class="block btn-outline text-center">Join Community</a>
+                        <a href="role_based_dashboard.html" class="block btn-primary text-center">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Hero Section -->
+    <section class="bg-gradient-to-br from-primary-50 via-surface to-accent-50 py-12">
+        <div class="container-max px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h1 class="font-headline text-3xl lg:text-4xl font-bold text-text-primary mb-4">
+                    Discover Your Next <span class="text-gradient">Learning Adventure</span>
+                </h1>
+                <p class="font-body text-lg text-text-secondary max-w-2xl mx-auto">
+                    Browse thousands of educational resources shared by our community. Find textbooks, research materials, and academic resources to fuel your educational journey.
+                </p>
+            </div>
+
+            <!-- Advanced Search Bar -->
+            <div class="max-w-4xl mx-auto">
+                <div class="card">
+                    <div class="flex flex-col lg:flex-row gap-4">
+                        <!-- Main Search Input -->
+                        <div class="flex-1 relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="searchInput" placeholder="Search by title, author, subject, or ISBN..." 
+                                   class="input-field pl-10 pr-4" onkeyup="performSearch()" autocomplete="off">
+                            <!-- Search Suggestions Dropdown -->
+                            <div id="searchSuggestions" class="hidden absolute top-full left-0 right-0 bg-surface border border-border rounded-md shadow-deep mt-1 z-10">
+                                <div class="p-2 space-y-1">
+                                    <div class="px-3 py-2 hover:bg-background rounded cursor-pointer text-sm">Calculus: Early Transcendentals</div>
+                                    <div class="px-3 py-2 hover:bg-background rounded cursor-pointer text-sm">Organic Chemistry</div>
+                                    <div class="px-3 py-2 hover:bg-background rounded cursor-pointer text-sm">Psychology: The Science of Mind</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Filters -->
+                        <div class="flex gap-2">
+                            <select class="input-field min-w-0 w-auto" id="subjectFilter" onchange="applyFilters()">
+                                <option value="">All Subjects</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="science">Science</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="literature">Literature</option>
+                                <option value="history">History</option>
+                                <option value="psychology">Psychology</option>
+                            </select>
+                            <button class="btn-primary px-4 py-3" onclick="performSearch()">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Filters Toggle -->
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <button class="text-primary hover:text-primary-700 font-medium text-sm flex items-center" onclick="toggleAdvancedFilters()">
+                            <svg id="filterIcon" class="h-4 w-4 mr-2 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                            Advanced Filters
+                        </button>
+                    </div>
+
+                    <!-- Advanced Filters Panel -->
+                    <div id="advancedFilters" class="hidden mt-4 pt-4 border-t border-border">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="form-label">Academic Level</label>
+                                <select class="input-field" id="levelFilter" onchange="applyFilters()">
+                                    <option value="">All Levels</option>
+                                    <option value="undergraduate">Undergraduate</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="high-school">High School</option>
+                                    <option value="professional">Professional</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Condition</label>
+                                <select class="input-field" id="conditionFilter" onchange="applyFilters()">
+                                    <option value="">Any Condition</option>
+                                    <option value="new">Like New</option>
+                                    <option value="excellent">Excellent</option>
+                                    <option value="good">Good</option>
+                                    <option value="fair">Fair</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Availability</label>
+                                <select class="input-field" id="availabilityFilter" onchange="applyFilters()">
+                                    <option value="">All Books</option>
+                                    <option value="available">Available Now</option>
+                                    <option value="requested">Most Requested</option>
+                                    <option value="recent">Recently Added</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section class="section-padding">
+        <div class="container-max">
+            <!-- Results Header -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+                <div>
+                    <h2 class="font-headline text-2xl font-bold text-text-primary mb-2">Search Results</h2>
+                    <p class="text-text-secondary">
+                        <span id="resultsCount">2,847</span> books found • Updated <span id="lastUpdated">2 minutes ago</span>
+                    </p>
+                </div>
+
+                <!-- View Options & Sort -->
+                <div class="flex items-center gap-4">
+                    <!-- View Toggle -->
+                    <div class="flex bg-background rounded-lg p-1">
+                        <button id="gridViewBtn" class="px-3 py-2 rounded-md bg-surface shadow-soft text-primary" onclick="switchView('grid')">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z"/>
+                            </svg>
+                        </button>
+                        <button id="listViewBtn" class="px-3 py-2 rounded-md text-text-secondary hover:text-primary" onclick="switchView('list')">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Sort Options -->
+                    <select class="input-field min-w-0 w-auto" id="sortFilter" onchange="applySorting()">
+                        <option value="relevance">Most Relevant</option>
+                        <option value="recent">Recently Added</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="title">Title A-Z</option>
+                        <option value="condition">Best Condition</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active Filters -->
+            <div id="activeFilters" class="mb-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary-100 text-primary-800">
+                        Mathematics
+                        <button class="ml-2 hover:text-primary-900" onclick="removeFilter('subject', 'mathematics')">
+                            <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </span>
+                    <button class="text-text-secondary hover:text-primary text-sm font-medium" onclick="clearAllFilters()">
+                        Clear all filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Grid/List Container -->
+            <div id="bookResults">
+                <!-- Grid View (Default) -->
+                <div id="gridView" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Book Card 1 -->
+                    <div class="card hover-lift group">
+                        <div class="relative mb-4">
+                            <div class="aspect-w-3 aspect-h-4 rounded-lg overflow-hidden bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1733426510973-4b7b7b3afd55" 
+                                     alt="Cover of Calculus: Early Transcendentals textbook showing mathematical formulas and graphs"
+                                     class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                                     onerror="this.src='https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=400&h=600&dpr=2'; this.onerror=null;">
+                            </div>
+                            <div class="absolute top-2 right-2">
+                                <span class="bg-accent text-white text-xs px-2 py-1 rounded-full font-medium">Available</span>
+                            </div>
+                            <button class="absolute top-2 left-2 p-2 bg-white rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-opacity" onclick="toggleWishlist(this)">
+                                <svg class="h-4 w-4 text-text-secondary hover:text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-headline font-semibold text-text-primary line-clamp-2">Calculus: Early Transcendentals</h3>
+                            <p class="text-sm text-text-secondary">by James Stewart</p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded">Mathematics</span>
+                                <span class="text-xs bg-secondary-100 text-secondary-800 px-2 py-1 rounded">Undergraduate</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <div class="flex text-yellow-400">
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 text-gray-300 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs text-text-secondary">(4.2)</span>
+                                </div>
+                                <span class="text-xs text-accent font-medium">Excellent</span>
+                            </div>
+                            <div class="flex items-center space-x-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1698427346837-ce444e21a366" 
+                                     alt="Profile photo of Sarah M., book donor"
+                                     class="w-6 h-6 rounded-full object-cover"
+                                     onerror="this.src='https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                                <span class="text-xs text-text-secondary">Donated by Sarah M.</span>
+                            </div>
+                            <button class="w-full btn-primary text-sm py-2 mt-3" onclick="requestBook('calculus-early-transcendentals')">
+                                Request This Book
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 2 -->
+                    <div class="card hover-lift group">
+                        <div class="relative mb-4">
+                            <div class="aspect-w-3 aspect-h-4 rounded-lg overflow-hidden bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1616529927764-173a543493ee" 
+                                     alt="Cover of Organic Chemistry textbook with molecular structure diagrams"
+                                     class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                                     onerror="this.src='https://images.pexels.com/photos/159866/books-book-pages-read-159866.jpeg?auto=compress&cs=tinysrgb&w=400&h=600&dpr=2'; this.onerror=null;">
+                            </div>
+                            <div class="absolute top-2 right-2">
+                                <span class="bg-secondary text-white text-xs px-2 py-1 rounded-full font-medium">Requested</span>
+                            </div>
+                            <button class="absolute top-2 left-2 p-2 bg-white rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-opacity" onclick="toggleWishlist(this)">
+                                <svg class="h-4 w-4 text-secondary fill-current" viewBox="0 0 24 24">
+                                    <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-headline font-semibold text-text-primary line-clamp-2">Organic Chemistry</h3>
+                            <p class="text-sm text-text-secondary">by Paula Yurkanis Bruice</p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-accent-100 text-accent-800 px-2 py-1 rounded">Chemistry</span>
+                                <span class="text-xs bg-secondary-100 text-secondary-800 px-2 py-1 rounded">Undergraduate</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <div class="flex text-yellow-400">
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs text-text-secondary">(4.8)</span>
+                                </div>
+                                <span class="text-xs text-accent font-medium">Good</span>
+                            </div>
+                            <div class="flex items-center space-x-2 pt-2">
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c230c9c6-1762273888174.png" 
+                                     alt="Profile photo of Michael R., book donor"
+                                     class="w-6 h-6 rounded-full object-cover"
+                                     onerror="this.src='https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                                <span class="text-xs text-text-secondary">Donated by Michael R.</span>
+                            </div>
+                            <div class="flex gap-2 mt-3">
+                                <button class="flex-1 btn-outline text-sm py-2" onclick="joinWaitlist('organic-chemistry')">
+                                    Join Waitlist
+                                </button>
+                                <button class="px-3 py-2 border border-border rounded-md hover:bg-background transition-colors" onclick="compareBook('organic-chemistry')">
+                                    <svg class="h-4 w-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 3 -->
+                    <div class="card hover-lift group">
+                        <div class="relative mb-4">
+                            <div class="aspect-w-3 aspect-h-4 rounded-lg overflow-hidden bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1592496431122-2349e0fbc666" 
+                                     alt="Cover of Psychology: The Science of Mind textbook with brain imagery"
+                                     class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                                     onerror="this.src='https://images.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg?auto=compress&cs=tinysrgb&w=400&h=600&dpr=2'; this.onerror=null;">
+                            </div>
+                            <div class="absolute top-2 right-2">
+                                <span class="bg-accent text-white text-xs px-2 py-1 rounded-full font-medium">Available</span>
+                            </div>
+                            <button class="absolute top-2 left-2 p-2 bg-white rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-opacity" onclick="toggleWishlist(this)">
+                                <svg class="h-4 w-4 text-text-secondary hover:text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-headline font-semibold text-text-primary line-clamp-2">Psychology: The Science of Mind</h3>
+                            <p class="text-sm text-text-secondary">by Michael W. Passer</p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Psychology</span>
+                                <span class="text-xs bg-secondary-100 text-secondary-800 px-2 py-1 rounded">Undergraduate</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <div class="flex text-yellow-400">
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 text-gray-300 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs text-text-secondary">(4.1)</span>
+                                </div>
+                                <span class="text-xs text-accent font-medium">Like New</span>
+                            </div>
+                            <div class="flex items-center space-x-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1703892559356-3ac100890774" 
+                                     alt="Profile photo of Emma L., book donor"
+                                     class="w-6 h-6 rounded-full object-cover"
+                                     onerror="this.src='https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                                <span class="text-xs text-text-secondary">Donated by Emma L.</span>
+                            </div>
+                            <button class="w-full btn-primary text-sm py-2 mt-3" onclick="requestBook('psychology-science-mind')">
+                                Request This Book
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Book Card 4 -->
+                    <div class="card hover-lift group">
+                        <div class="relative mb-4">
+                            <div class="aspect-w-3 aspect-h-4 rounded-lg overflow-hidden bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1587814504689-fd18b75c332a" 
+                                     alt="Cover of Introduction to Algorithms textbook with computer science diagrams"
+                                     class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                                     onerror="this.src='https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=compress&cs=tinysrgb&w=400&h=600&dpr=2'; this.onerror=null;">
+                            </div>
+                            <div class="absolute top-2 right-2">
+                                <span class="bg-accent text-white text-xs px-2 py-1 rounded-full font-medium">Available</span>
+                            </div>
+                            <button class="absolute top-2 left-2 p-2 bg-white rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-opacity" onclick="toggleWishlist(this)">
+                                <svg class="h-4 w-4 text-text-secondary hover:text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-headline font-semibold text-text-primary line-clamp-2">Introduction to Algorithms</h3>
+                            <p class="text-sm text-text-secondary">by Thomas H. Cormen</p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Computer Science</span>
+                                <span class="text-xs bg-secondary-100 text-secondary-800 px-2 py-1 rounded">Graduate</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <div class="flex text-yellow-400">
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs text-text-secondary">(4.6)</span>
+                                </div>
+                                <span class="text-xs text-accent font-medium">Good</span>
+                            </div>
+                            <div class="flex items-center space-x-2 pt-2">
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1aad94a15-1762273328411.png" 
+                                     alt="Profile photo of David K., book donor"
+                                     class="w-6 h-6 rounded-full object-cover"
+                                     onerror="this.src='https://images.pexels.com/photos/1181700/pexels-photo-1181700.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                                <span class="text-xs text-text-secondary">Donated by David K.</span>
+                            </div>
+                            <button class="w-full btn-primary text-sm py-2 mt-3" onclick="requestBook('introduction-algorithms')">
+                                Request This Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List View (Hidden by default) -->
+                <div id="listView" class="hidden space-y-4">
+                    <!-- List Item 1 -->
+                    <div class="card hover-lift">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1733426510973-4b7b7b3afd55" 
+                                     alt="Cover of Calculus: Early Transcendentals textbook"
+                                     class="w-20 h-28 object-cover rounded-lg"
+                                     onerror="this.src='https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=150&h=200&dpr=2'; this.onerror=null;">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="font-headline font-semibold text-text-primary text-lg">Calculus: Early Transcendentals</h3>
+                                        <p class="text-text-secondary">by James Stewart</p>
+                                    </div>
+                                    <span class="bg-accent text-white text-xs px-2 py-1 rounded-full font-medium">Available</span>
+                                </div>
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded">Mathematics</span>
+                                        <span class="text-xs bg-secondary-100 text-secondary-800 px-2 py-1 rounded">Undergraduate</span>
+                                    </div>
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-yellow-400">
+                                            <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                            <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                            <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                            <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                            <svg class="h-4 w-4 text-gray-300 fill-current" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="text-xs text-text-secondary">(4.2)</span>
+                                        <span class="text-xs text-accent font-medium ml-4">Excellent</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <img src="https://images.unsplash.com/photo-1703892559356-3ac100890774" 
+                                             alt="Profile photo of Sarah M., book donor"
+                                             class="w-6 h-6 rounded-full object-cover"
+                                             onerror="this.src='https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                                        <span class="text-sm text-text-secondary">Donated by Sarah M.</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="p-2 border border-border rounded-md hover:bg-background transition-colors" onclick="toggleWishlist(this)">
+                                            <svg class="h-4 w-4 text-text-secondary hover:text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-primary px-6 py-2" onclick="requestBook('calculus-early-transcendentals')">
+                                            Request Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="btn-outline px-8 py-3" onclick="loadMoreBooks()">
+                    Load More Books
+                    <svg class="h-4 w-4 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saved Searches & Recommendations -->
+    <section class="section-padding bg-surface">
+        <div class="container-max">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Saved Searches -->
+                <div>
+                    <h2 class="font-headline text-2xl font-bold text-text-primary mb-6">Your Saved Searches</h2>
+                    <div class="space-y-4">
+                        <div class="card">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-headline font-semibold text-text-primary">Engineering Textbooks</h3>
+                                    <p class="text-sm text-text-secondary">Mathematics • Engineering • Undergraduate</p>
+                                    <p class="text-xs text-text-secondary mt-1">3 new matches found</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="text-primary hover:text-primary-700 text-sm font-medium" onclick="runSavedSearch('engineering')">
+                                        View Results
+                                    </button>
+                                    <button class="text-text-secondary hover:text-error" onclick="deleteSavedSearch('engineering')">
+                                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-headline font-semibold text-text-primary">Psychology Books</h3>
+                                    <p class="text-sm text-text-secondary">Psychology • Like New condition</p>
+                                    <p class="text-xs text-text-secondary mt-1">1 new match found</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="text-primary hover:text-primary-700 text-sm font-medium" onclick="runSavedSearch('psychology')">
+                                        View Results
+                                    </button>
+                                    <button class="text-text-secondary hover:text-error" onclick="deleteSavedSearch('psychology')">
+                                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div>
+                    <h2 class="font-headline text-2xl font-bold text-text-primary mb-6">Recommended for You</h2>
+                    <div class="space-y-4">
+                        <div class="card">
+                            <div class="flex gap-4">
+                                <img src="https://images.unsplash.com/photo-1704732624135-57dbffb54101" 
+                                     alt="Cover of Linear Algebra textbook"
+                                     class="w-16 h-20 object-cover rounded-lg flex-shrink-0"
+                                     onerror="this.src='https://images.pexels.com/photos/159866/books-book-pages-read-159866.jpeg?auto=compress&cs=tinysrgb&w=100&h=120&dpr=2'; this.onerror=null;">
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-headline font-semibold text-text-primary text-sm">Linear Algebra and Its Applications</h3>
+                                    <p class="text-xs text-text-secondary">by David C. Lay</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <span class="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded">Mathematics</span>
+                                        <span class="text-xs text-accent font-medium">Available</span>
+                                    </div>
+                                    <button class="text-primary hover:text-primary-700 text-xs font-medium mt-2" onclick="requestBook('linear-algebra')">
+                                        Request Book
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="flex gap-4">
+                                <img src="https://images.unsplash.com/photo-1598618443737-f865e121d870" 
+                                     alt="Cover of Statistics textbook"
+                                     class="w-16 h-20 object-cover rounded-lg flex-shrink-0"
+                                     onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=compress&cs=tinysrgb&w=100&h=120&dpr=2'; this.onerror=null;">
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-headline font-semibold text-text-primary text-sm">Introduction to Statistical Learning</h3>
+                                    <p class="text-xs text-text-secondary">by Gareth James</p>
+                                    <div class="flex items-center space-x-2 mt-2">
+                                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Statistics</span>
+                                        <span class="text-xs text-secondary font-medium">Requested</span>
+                                    </div>
+                                    <button class="text-primary hover:text-primary-700 text-xs font-medium mt-2" onclick="joinWaitlist('statistical-learning')">
+                                        Join Waitlist
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white section-padding">
+        <div class="container-max">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary mr-3" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="font-headline font-bold text-xl">BookBridge</span>
+                    </div>
+                    <p class="font-body text-gray-300 mb-4 max-w-md">
+                        Connecting knowledge, building futures. Every book finds its perfect reader in our community-driven educational ecosystem.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-headline font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 font-body">
+                        <li><a href="book_catalog_search.html" class="text-gray-300 hover:text-white transition-colors">Browse Books</a></li>
+                        <li><a href="research_repository.html" class="text-gray-300 hover:text-white transition-colors">Research Hub</a></li>
+                        <li><a href="profile_verification.html" class="text-gray-300 hover:text-white transition-colors">Community</a></li>
+                        <li><a href="user_registration.html" class="text-gray-300 hover:text-white transition-colors">Join Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="font-headline font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 font-body">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="font-body text-gray-300">
+                    © 2025 BookBridge. All Rights Reserved. Building bridges to education, one book at a time.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Advanced filters toggle
+        function toggleAdvancedFilters() {
+            const filters = document.getElementById('advancedFilters');
+            const icon = document.getElementById('filterIcon');
+            
+            filters.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Search functionality
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const suggestions = document.getElementById('searchSuggestions');
+            
+            if (searchTerm.length > 2) {
+                suggestions.classList.remove('hidden');
+            } else {
+                suggestions.classList.add('hidden');
+            }
+            
+            // Simulate search results update
+            updateResultsCount();
+        }
+
+        // Apply filters
+        function applyFilters() {
+            // Simulate filtering logic
+            updateResultsCount();
+            updateActiveFilters();
+        }
+
+        // Apply sorting
+        function applySorting() {
+            // Simulate sorting logic
+            console.log('Sorting applied');
+        }
+
+        // Switch between grid and list view
+        function switchView(viewType) {
+            const gridView = document.getElementById('gridView');
+            const listView = document.getElementById('listView');
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+
+            if (viewType === 'grid') {
+                gridView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                gridBtn.classList.add('bg-surface', 'shadow-soft', 'text-primary');
+                gridBtn.classList.remove('text-text-secondary');
+                listBtn.classList.remove('bg-surface', 'shadow-soft', 'text-primary');
+                listBtn.classList.add('text-text-secondary');
+            } else {
+                gridView.classList.add('hidden');
+                listView.classList.remove('hidden');
+                listBtn.classList.add('bg-surface', 'shadow-soft', 'text-primary');
+                listBtn.classList.remove('text-text-secondary');
+                gridBtn.classList.remove('bg-surface', 'shadow-soft', 'text-primary');
+                gridBtn.classList.add('text-text-secondary');
+            }
+        }
+
+        // Toggle wishlist
+        function toggleWishlist(button) {
+            const icon = button.querySelector('svg');
+            const isWishlisted = icon.classList.contains('fill-current');
+            
+            if (isWishlisted) {
+                icon.classList.remove('fill-current', 'text-secondary');
+                icon.classList.add('text-text-secondary');
+            } else {
+                icon.classList.add('fill-current', 'text-secondary');
+                icon.classList.remove('text-text-secondary');
+            }
+        }
+
+        // Request book
+        function requestBook(bookId) {
+            alert(`Book request submitted for: ${bookId}`);
+            // In a real app, this would make an API call
+        }
+
+        // Join waitlist
+        function joinWaitlist(bookId) {
+            alert(`Added to waitlist for: ${bookId}`);
+            // In a real app, this would make an API call
+        }
+
+        // Compare book
+        function compareBook(bookId) {
+            alert(`Added to comparison: ${bookId}`);
+            // In a real app, this would add to comparison list
+        }
+
+        // Load more books
+        function loadMoreBooks() {
+            // Simulate loading more books
+            console.log('Loading more books...');
+        }
+
+        // Remove filter
+        function removeFilter(filterType, value) {
+            // Remove filter and update results
+            applyFilters();
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            // Reset all filter inputs
+            document.getElementById('subjectFilter').value = '';
+            document.getElementById('levelFilter').value = '';
+            document.getElementById('conditionFilter').value = '';
+            document.getElementById('availabilityFilter').value = '';
+            
+            applyFilters();
+        }
+
+        // Update results count
+        function updateResultsCount() {
+            const count = Math.floor(Math.random() * 1000) + 2000;
+            document.getElementById('resultsCount').textContent = count.toLocaleString();
+        }
+
+        // Update active filters display
+        function updateActiveFilters() {
+            // This would update the active filters display based on current selections
+            console.log('Updating active filters display');
+        }
+
+        // Saved search functions
+        function runSavedSearch(searchId) {
+            alert(`Running saved search: ${searchId}`);
+        }
+
+        function deleteSavedSearch(searchId) {
+            if (confirm('Are you sure you want to delete this saved search?')) {
+                alert(`Deleted saved search: ${searchId}`);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide search suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                const searchInput = document.getElementById('searchInput');
+                const suggestions = document.getElementById('searchSuggestions');
+                
+                if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+                    suggestions.classList.add('hidden');
+                }
+            });
+
+            // Update last updated time
+            const now = new Date();
+            const minutes = Math.floor(Math.random() * 10) + 1;
+            document.getElementById('lastUpdated').textContent = `${minutes} minutes ago`;
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

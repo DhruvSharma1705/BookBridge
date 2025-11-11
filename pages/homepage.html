@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookBridge - Connecting Knowledge, Building Futures</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="BookBridge connects book donors, recipients, and researchers in a unified knowledge-sharing community. Every book finds its perfect reader.">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fbookbridge3298back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-surface shadow-soft sticky top-0 z-50">
+        <div class="container-max">
+            <div class="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-primary mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span class="font-headline font-bold text-xl text-primary">BookBridge</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-primary font-medium border-b-2 border-primary pb-1">Home</a>
+                    <a href="book_catalog_search.html" class="text-text-secondary hover:text-primary transition-colors">Browse Books</a>
+                    <a href="research_repository.html" class="text-text-secondary hover:text-primary transition-colors">Research Hub</a>
+                    <a href="profile_verification.html" class="text-text-secondary hover:text-primary transition-colors">Community</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="user_registration.html" class="btn-outline text-sm px-4 py-2">Join Community</a>
+                    <a href="role_based_dashboard.html" class="btn-primary text-sm px-4 py-2">Sign In</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary" onclick="toggleMobileMenu()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+                <div class="px-4 py-4 space-y-4">
+                    <a href="homepage.html" class="block text-primary font-medium">Home</a>
+                    <a href="book_catalog_search.html" class="block text-text-secondary">Browse Books</a>
+                    <a href="research_repository.html" class="block text-text-secondary">Research Hub</a>
+                    <a href="profile_verification.html" class="block text-text-secondary">Community</a>
+                    <div class="pt-4 border-t border-border space-y-2">
+                        <a href="user_registration.html" class="block btn-outline text-center">Join Community</a>
+                        <a href="role_based_dashboard.html" class="block btn-primary text-center">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-50 via-surface to-accent-50 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5"></div>
+        <div class="relative container-max section-padding">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="font-headline text-4xl lg:text-6xl font-bold text-text-primary leading-tight">
+                            Connecting <span class="text-gradient">Knowledge</span>,<br>
+                            Building <span class="text-gradient">Futures</span>
+                        </h1>
+                        <p class="font-body text-lg text-text-secondary max-w-xl">
+                            Every book finds its perfect reader. Join our community where educational resources flow seamlessly between donors, recipients, and researchers in a unified knowledge-sharing ecosystem.
+                        </p>
+                    </div>
+
+                    <!-- Role-Based CTAs -->
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <a href="user_registration.html?role=donor" class="group card hover-lift text-center p-6 border-2 border-transparent hover:border-secondary">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary-200 transition-colors">
+                                <svg class="w-6 h-6 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-headline font-semibold text-text-primary mb-2">Donate Books</h3>
+                            <p class="text-sm text-text-secondary">Share your books with students who need them most</p>
+                        </a>
+
+                        <a href="user_registration.html?role=recipient" class="group card hover-lift text-center p-6 border-2 border-transparent hover:border-primary">
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-primary-200 transition-colors">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-headline font-semibold text-text-primary mb-2">Find Books</h3>
+                            <p class="text-sm text-text-secondary">Access educational resources for your academic journey</p>
+                        </a>
+
+                        <a href="user_registration.html?role=researcher" class="group card hover-lift text-center p-6 border-2 border-transparent hover:border-accent">
+                            <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-accent-200 transition-colors">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H15V1c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v1H4.5C3.67 2 3 2.67 3 3.5S3.67 5 4.5 5H5v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5h.5c.83 0 1.5-.67 1.5-1.5S20.33 2 19.5 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-headline font-semibold text-text-primary mb-2">Share Research</h3>
+                            <p class="text-sm text-text-secondary">Collaborate and contribute to academic knowledge</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="relative">
+                    <div class="aspect-w-4 aspect-h-3 rounded-2xl overflow-hidden shadow-deep">
+                        <img src="https://images.unsplash.com/photo-1633269724848-2e5cec064e25" 
+                             alt="Diverse group of students studying together with books and laptops in a modern library setting"
+                             class="w-full h-96 object-cover"
+                             onerror="this.src='https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                    </div>
+                    <!-- Floating Stats -->
+                    <div class="absolute -bottom-6 -left-6 bg-surface rounded-lg shadow-deep p-4">
+                        <div class="text-center">
+                            <div class="impact-counter">12,847</div>
+                            <div class="text-sm text-text-secondary font-medium">Books Donated</div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 bg-surface rounded-lg shadow-deep p-4">
+                        <div class="text-center">
+                            <div class="impact-counter">8,392</div>
+                            <div class="text-sm text-text-secondary font-medium">Students Helped</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-Time Activity Feed -->
+    <section class="section-padding bg-surface">
+        <div class="container-max">
+            <div class="text-center mb-12">
+                <h2 class="font-headline text-3xl font-bold text-text-primary mb-4">Live Community Activity</h2>
+                <p class="font-body text-text-secondary max-w-2xl mx-auto">
+                    See the real-time impact of our knowledge-sharing community as books find new homes and research reaches new audiences.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Recent Donations -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-secondary-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-text-primary">Recent Donations</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1697725329671-75a5ede3e0f1" 
+                                 alt="Profile photo of Sarah M., a book donor"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Sarah M. donated</p>
+                                <p class="text-xs text-text-secondary">"Calculus: Early Transcendentals" • 2 min ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c230c9c6-1762273888174.png" 
+                                 alt="Profile photo of Michael R., a book donor"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Michael R. donated</p>
+                                <p class="text-xs text-text-secondary">"Organic Chemistry" • 8 min ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1703892559356-3ac100890774" 
+                                 alt="Profile photo of Emma L., a book donor"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Emma L. donated</p>
+                                <p class="text-xs text-text-secondary">"Psychology: The Science of Mind" • 15 min ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fulfilled Requests -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-text-primary">Fulfilled Requests</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1632242219540-8e2e9a833988" 
+                                 alt="Profile photo of Jessica T., a book recipient"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181697/pexels-photo-1181697.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Jessica T. received</p>
+                                <p class="text-xs text-text-secondary">"Linear Algebra and Its Applications" • 1 hour ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1585076800172-98875d666c55" 
+                                 alt="Profile photo of David K., a book recipient"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181700/pexels-photo-1181700.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">David K. received</p>
+                                <p class="text-xs text-text-secondary">"Introduction to Algorithms" • 2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1632242219540-8e2e9a833988" 
+                                 alt="Profile photo of Maria S., a book recipient"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181703/pexels-photo-1181703.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Maria S. received</p>
+                                <p class="text-xs text-text-secondary">"Principles of Economics" • 3 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Uploads -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-headline font-semibold text-text-primary">Research Shared</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_103359a7a-1762273524973.png" 
+                                 alt="Profile photo of Dr. Chen L., a researcher"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181705/pexels-photo-1181705.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Dr. Chen L. shared</p>
+                                <p class="text-xs text-text-secondary">"Machine Learning in Education" • 30 min ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c3150185-1762273595940.png" 
+                                 alt="Profile photo of Prof. Anderson M., a researcher"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181708/pexels-photo-1181708.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Prof. Anderson M. shared</p>
+                                <p class="text-xs text-text-secondary">"Sustainable Development Goals" • 1 hour ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-background rounded-lg">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1d7828980-1762273915454.png" 
+                                 alt="Profile photo of Dr. Patel R., a researcher"
+                                 class="w-8 h-8 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1181710/pexels-photo-1181710.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-text-primary truncate">Dr. Patel R. shared</p>
+                                <p class="text-xs text-text-secondary">"Climate Change Research" • 2 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section class="section-padding bg-gradient-to-r from-primary-50 to-accent-50">
+        <div class="container-max">
+            <div class="text-center mb-12">
+                <h2 class="font-headline text-3xl font-bold text-text-primary mb-4">Our Growing Impact</h2>
+                <p class="font-body text-text-secondary max-w-2xl mx-auto">
+                    Together, we're building bridges to education and creating lasting change in communities worldwide.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="impact-counter mb-2">12,847</div>
+                    <div class="font-headline font-medium text-text-primary mb-1">Books Donated</div>
+                    <div class="text-sm text-text-secondary">Educational resources shared</div>
+                </div>
+                <div class="text-center">
+                    <div class="impact-counter mb-2">8,392</div>
+                    <div class="font-headline font-medium text-text-primary mb-1">Students Helped</div>
+                    <div class="text-sm text-text-secondary">Lives transformed through learning</div>
+                </div>
+                <div class="text-center">
+                    <div class="impact-counter mb-2">2,156</div>
+                    <div class="font-headline font-medium text-text-primary mb-1">Research Papers</div>
+                    <div class="text-sm text-text-secondary">Academic knowledge shared</div>
+                </div>
+                <div class="text-center">
+                    <div class="impact-counter mb-2">156</div>
+                    <div class="font-headline font-medium text-text-primary mb-1">Universities</div>
+                    <div class="text-sm text-text-secondary">Institutions connected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Success Stories -->
+    <section class="section-padding bg-surface">
+        <div class="container-max">
+            <div class="text-center mb-12">
+                <h2 class="font-headline text-3xl font-bold text-text-primary mb-4">Success Stories</h2>
+                <p class="font-body text-text-secondary max-w-2xl mx-auto">
+                    Real stories from our community members whose lives have been transformed through knowledge sharing.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Success Story 1 -->
+                <div class="card hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1711e0d8f-1762273338115.png" 
+                             alt="Portrait of Maria Rodriguez, engineering student and scholarship recipient"
+                             class="w-12 h-12 rounded-full object-cover mr-4"
+                             onerror="this.src='https://images.pexels.com/photos/1181712/pexels-photo-1181712.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                        <div>
+                            <h3 class="font-headline font-semibold text-text-primary">Maria Rodriguez</h3>
+                            <p class="text-sm text-text-secondary">Engineering Student</p>
+                        </div>
+                    </div>
+                    <blockquote class="quote-accent mb-4">
+                        "Thanks to BookBridge, I received all my engineering textbooks for free. This platform didn't just save me money—it made my education possible."
+                    </blockquote>
+                    <div class="text-sm text-text-secondary">
+                        <span class="font-medium text-accent">Impact:</span> Saved $2,400 in textbook costs
+                    </div>
+                </div>
+
+                <!-- Success Story 2 -->
+                <div class="card hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_11dc726ae-1762273998985.png" 
+                             alt="Portrait of Dr. James Wilson, professor and research contributor"
+                             class="w-12 h-12 rounded-full object-cover mr-4"
+                             onerror="this.src='https://images.pexels.com/photos/1181715/pexels-photo-1181715.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                        <div>
+                            <h3 class="font-headline font-semibold text-text-primary">Dr. James Wilson</h3>
+                            <p class="text-sm text-text-secondary">University Professor</p>
+                        </div>
+                    </div>
+                    <blockquote class="quote-accent mb-4">
+                        "I've donated over 200 books and shared my research with thousands of students. The collaborative environment here is incredible."
+                    </blockquote>
+                    <div class="text-sm text-text-secondary">
+                        <span class="font-medium text-accent">Impact:</span> Helped 150+ students access education
+                    </div>
+                </div>
+
+                <!-- Success Story 3 -->
+                <div class="card hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1668049221607-1f2df20621cc" 
+                             alt="Portrait of Sarah Chen, graduate student and research collaborator"
+                             class="w-12 h-12 rounded-full object-cover mr-4"
+                             onerror="this.src='https://images.pexels.com/photos/1181718/pexels-photo-1181718.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2'; this.onerror=null;">
+                        <div>
+                            <h3 class="font-headline font-semibold text-text-primary">Sarah Chen</h3>
+                            <p class="text-sm text-text-secondary">Graduate Student</p>
+                        </div>
+                    </div>
+                    <blockquote class="quote-accent mb-4">
+                        "The research repository connected me with collaborators worldwide. My thesis wouldn't have been possible without this community."
+                    </blockquote>
+                    <div class="text-sm text-text-secondary">
+                        <span class="font-medium text-accent">Impact:</span> 3 published papers, 5 research collaborations
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section-padding bg-gradient-to-r from-primary to-primary-700">
+        <div class="container-max text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-headline text-3xl lg:text-4xl font-bold text-white mb-6">
+                    Ready to Bridge the Gap to Education?
+                </h2>
+                <p class="font-body text-lg text-primary-100 mb-8">
+                    Join thousands of students, educators, and researchers who are making education accessible for everyone. Every book shared, every connection made, creates ripples of positive change.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="user_registration.html" class="bg-white text-primary px-8 py-4 rounded-lg font-headline font-semibold hover:bg-primary-50 transition-colors shadow-deep">
+                        Join Our Community
+                    </a>
+                    <a href="book_catalog_search.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-headline font-semibold hover:bg-white hover:text-primary transition-colors">
+                        Browse Available Books
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white section-padding">
+        <div class="container-max">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary mr-3" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="font-headline font-bold text-xl">BookBridge</span>
+                    </div>
+                    <p class="font-body text-gray-300 mb-4 max-w-md">
+                        Connecting knowledge, building futures. Every book finds its perfect reader in our community-driven educational ecosystem.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-headline font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 font-body">
+                        <li><a href="book_catalog_search.html" class="text-gray-300 hover:text-white transition-colors">Browse Books</a></li>
+                        <li><a href="research_repository.html" class="text-gray-300 hover:text-white transition-colors">Research Hub</a></li>
+                        <li><a href="profile_verification.html" class="text-gray-300 hover:text-white transition-colors">Community</a></li>
+                        <li><a href="user_registration.html" class="text-gray-300 hover:text-white transition-colors">Join Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="font-headline font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 font-body">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="font-body text-gray-300">
+                    © 2025 BookBridge. All Rights Reserved. Building bridges to education, one book at a time.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Auto-update activity feed (simulation)
+        function updateActivityFeed() {
+            // This would typically connect to a real-time API
+            // For demo purposes, we'll just add some visual feedback
+            const activities = document.querySelectorAll('.card p:contains("min ago"), .card p:contains("hour ago")');
+            // In a real implementation, this would fetch and update real data
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Animate counters on scroll
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.textContent.replace(/,/g, ''));
+                        animateCounter(counter, target);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.impact-counter').forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
